@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>E4 — Local and global extrema – Cálculo II</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5a1d8dd75ad88f044ad13953e407f1c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="e01.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Cálculo II</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/index.html"> 
+<span class="menu-text">Theory units</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../problems/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Exercises</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ex-e4-1" id="toc-ex-e4-1" class="nav-link active" data-scroll-target="#ex-e4-1">E4.1 — Classification from Hessian data</a></li>
+  <li><a href="#ex-e4-2" id="toc-ex-e4-2" class="nav-link" data-scroll-target="#ex-e4-2">E4.2 — Several critical points</a></li>
+  <li><a href="#ex-e4-3" id="toc-ex-e4-3" class="nav-link" data-scroll-target="#ex-e4-3">E4.3 — A parameter and non-strict minima</a></li>
+  <li><a href="#ex-e4-4" id="toc-ex-e4-4" class="nav-link" data-scroll-target="#ex-e4-4">E4.4 — Minima on lines without a local minimum</a></li>
+  <li><a href="#ex-e4-5" id="toc-ex-e4-5" class="nav-link" data-scroll-target="#ex-e4-5">E4.5 — Two degenerate critical points</a></li>
+  <li><a href="#ex-e4-6" id="toc-ex-e4-6" class="nav-link" data-scroll-target="#ex-e4-6">E4.6 — A unique local maximum without a global maximum</a></li>
+  <li><a href="#ex-e4-7" id="toc-ex-e4-7" class="nav-link" data-scroll-target="#ex-e4-7">E4.7 — An entire segment of minimizers</a></li>
+  <li><a href="#ex-e4-8" id="toc-ex-e4-8" class="nav-link" data-scroll-target="#ex-e4-8">E4.8 — Extrema without differentiability</a></li>
+  <li><a href="#ex-e4-9" id="toc-ex-e4-9" class="nav-link" data-scroll-target="#ex-e4-9">E4.9 — Maximum product with a positive sum condition</a></li>
+  <li><a href="#ex-e4-10" id="toc-ex-e4-10" class="nav-link" data-scroll-target="#ex-e4-10">E4.10 — Three boundary pieces and an interior comparison</a></li>
+  <li><a href="#ex-e4-11" id="toc-ex-e4-11" class="nav-link" data-scroll-target="#ex-e4-11">E4.11 — A mixed quadratic</a></li>
+  <li><a href="#ex-e4-12" id="toc-ex-e4-12" class="nav-link" data-scroll-target="#ex-e4-12">E4.12 — Maximum, minimum and saddles in one polynomial</a></li>
+  <li><a href="#ex-e4-13" id="toc-ex-e4-13" class="nav-link" data-scroll-target="#ex-e4-13">E4.13 — A quartic with three stationary points</a></li>
+  <li><a href="#ex-e4-14" id="toc-ex-e4-14" class="nav-link" data-scroll-target="#ex-e4-14">E4.14 — Radial extrema with inconclusive Hessians</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="e04.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">E4 — Local and global extrema</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Terminology.</strong> Using T2’s <a href="../slides/t02.html#differentiability">differential</a> and <a href="../slides/t02.html#gradient">gradient</a>, a <strong>stationary point</strong> is an interior point where the function is differentiable and its gradient vanishes. Under <a href="../slides/t04.html#critical-and-saddle-points">T4’s convention for critical points</a>, an interior point is also critical when differentiability fails; a critical point need not be stationary.</p>
+<p>For a function that is <span class="math inline">\(C^2\)</span> on an open neighborhood, a stationary point is <strong>degenerate</strong> when its <a href="../slides/t03.html#hessian-matrix">Hessian matrix (T3)</a> is singular. The definite-Hessian criteria then do not apply; the singular semidefinite cases encountered here leave the second-derivative test inconclusive and require further analysis. For <a href="../slides/t04.html#extreme-value-theorem">T4’s extreme-value theorem</a>, we check that the domain is <strong>nonempty, closed and bounded</strong> and the function is <strong>continuous</strong> to guarantee that absolute extrema are attained.</p>
+<section id="ex-e4-1" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-1">E4.1 — Classification from Hessian data</h2>
+<p>Suppose <span class="math inline">\((4,2)\)</span> is a critical point of a <span class="math inline">\(C^2\)</span> function on an open neighborhood. Classify it in each independent case, with derivatives evaluated there: (a) <span class="math inline">\(f_{xx}=1\)</span>, <span class="math inline">\(f_{xy}=3\)</span>, <span class="math inline">\(f_{yy}=5\)</span>; (b) <span class="math inline">\(f_{xx}=2\)</span>, <span class="math inline">\(f_{yx}=-1\)</span>, <span class="math inline">\(f_{yy}=4\)</span>; (c) <span class="math inline">\(f_{xx}=-2\)</span>, <span class="math inline">\(f_{xy}=1\)</span>, <span class="math inline">\(f_{yy}=3\)</span>.</p>
+<details id="solution-ex-e4-1">
+<summary>
+Solution
+</summary>
+<p>Since <span class="math inline">\(f\)</span> is <span class="math inline">\(C^2\)</span>, <span class="math inline">\(f_{xy}=f_{yx}\)</span> and the critical point is stationary. In case (b), <span class="math inline">\(D=8-1=7&gt;0\)</span> and <span class="math inline">\(f_{xx}=2&gt;0\)</span>. Together these show that the Hessian is positive definite, so the critical point is a strict local minimum. The two-variable test gives the following classifications:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Symmetric Hessian</th>
+<th style="text-align: right;">Determinant</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a)</td>
+<td><span class="math inline">\(\begin{pmatrix}1&amp;3\\3&amp;5\end{pmatrix}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5-9=-4\)</span></td>
+<td>Saddle</td>
+</tr>
+<tr class="even">
+<td>(b)</td>
+<td><span class="math inline">\(\begin{pmatrix}2&amp;-1\\-1&amp;4\end{pmatrix}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8-1=7\)</span></td>
+<td>Strict local minimum</td>
+</tr>
+<tr class="odd">
+<td>(c)</td>
+<td><span class="math inline">\(\begin{pmatrix}-2&amp;1\\1&amp;3\end{pmatrix}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6-1=-7\)</span></td>
+<td>Saddle</td>
+</tr>
+</tbody>
+</table>
+<p>No global conclusion or function value follows from these data.</p>
+</details>
+</section>
+<section id="ex-e4-2" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-2">E4.2 — Several critical points</h2>
+<p>Find and classify all critical points of <span class="math inline">\(f(x,y)=8y^3+12x^2-24xy\)</span>. Give its local extreme values.</p>
+<details id="solution-ex-e4-2">
+<summary>
+Solution
+</summary>
+<p>The smooth polynomial has <span class="math inline">\(f_x=24(x-y)\)</span>, <span class="math inline">\(f_y=24(y^2-x)\)</span>. Thus <span class="math inline">\(x=y=y^2\)</span>, giving exactly <span class="math inline">\((0,0)\)</span> and <span class="math inline">\((1,1)\)</span>. Its Hessian is <span class="math display">\[
+H_f(x,y)=\begin{pmatrix}24&amp;-24\\-24&amp;48y\end{pmatrix}.
+\]</span> At zero its determinant is <span class="math inline">\(-576\)</span>, giving a saddle. At <span class="math inline">\((1,1)\)</span> the determinant is <span class="math inline">\(576&gt;0\)</span> and <span class="math inline">\(f_{xx}=24&gt;0\)</span>, giving a strict local minimum of value <span class="math inline">\(\boxed{-4}\)</span>. There are no other critical points or local maxima: every local extremum of this smooth function on the plane is stationary.</p>
+</details>
+</section>
+<section id="ex-e4-3" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-3">E4.3 — A parameter and non-strict minima</h2>
+<p>For real <span class="math inline">\(k\)</span>, let <span class="math inline">\(f(x,y,z)=x^2+y^2+z^2+kyz\)</span>. Verify stationarity at zero and determine for which <span class="math inline">\(k\)</span> it is a local minimum there. Distinguish strict and non-strict cases.</p>
+<details id="solution-ex-e4-3">
+<summary>
+Solution
+</summary>
+<p>The gradient <span class="math inline">\((2x,2y+kz,2z+ky)\)</span> vanishes at zero. With <span class="math inline">\(u=(y+z)/\sqrt2\)</span>, <span class="math inline">\(v=(y-z)/\sqrt2\)</span>, <span class="math display">\[
+f=x^2+(1+k/2)u^2+(1-k/2)v^2.
+\]</span> For <span class="math inline">\(|k|&lt;2\)</span> all coefficients are positive, giving a strict local and unique absolute minimum. At <span class="math inline">\(k=2\)</span>, <span class="math inline">\(f=x^2+(y+z)^2\ge0\)</span> and vanishes on <span class="math inline">\(x=0,y=-z\)</span>. At <span class="math inline">\(k=-2\)</span>, <span class="math inline">\(f=x^2+(y-z)^2\)</span> vanishes on <span class="math inline">\(x=0,y=z\)</span>. These give non-strict local and absolute minima at zero. For <span class="math inline">\(|k|&gt;2\)</span> one displayed coefficient is negative and the <span class="math inline">\(x^2\)</span> term is positive, giving both signs arbitrarily near zero: a saddle. Thus <span class="math display">\[
+\boxed{\text{minimum exactly for }-2\le k\le2;
+\quad\text{strict exactly for }|k|&lt;2}.
+\]</span> Hessian eigenvalues are <span class="math inline">\(2,2+k,2-k\)</span>. At the endpoints the generic test is inconclusive; the exact quadratic settles the question. No <span class="math inline">\(k\)</span> gives a local maximum since <span class="math inline">\(f(t,0,0)&gt;f(0)\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e04/parameter-thresholds.svg" class="img-fluid figure-img" style="width:95.0%" alt="Quadratic coefficients in the y=z and y=-z directions, including their zero values at the parameter thresholds."></p>
+<figcaption>Quadratic coefficients in the y=z and y=-z directions, including their zero values at the parameter thresholds.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e4-4" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-4">E4.4 — Minima on lines without a local minimum</h2>
+<p>For <span class="math inline">\(f(x,y)=(y-3x^2)(y-x^2)\)</span>: (a) check stationarity at zero; (b) examine every straight-line restriction through zero; (c) decide whether zero is a local extremum on the plane.</p>
+<details id="solution-ex-e4-4">
+<summary>
+Solution
+</summary>
+<p>Expanding gives <span class="math inline">\(f=y^2-4x^2y+3x^4\)</span>, so <span class="math display">\[
+\nabla f=(-8xy+12x^3,2y-4x^2),\qquad
+\nabla f(0)=0,\qquad H_f(0)=\begin{pmatrix}0&amp;0\\0&amp;2\end{pmatrix}.
+\]</span> The Hessian test is inconclusive. On <span class="math inline">\((x,y)=(at,bt)\)</span>, <span class="math display">\[
+f(at,bt)=t^2(b^2-4a^2bt+3a^4t^2).
+\]</span> If <span class="math inline">\(b\ne0\)</span>, the parenthesis tends to <span class="math inline">\(b^2&gt;0\)</span>, giving a strict local parameter minimum. If <span class="math inline">\(b=0,a\ne0\)</span>, the restriction is <span class="math inline">\(3a^4t^4&gt;0\)</span> for <span class="math inline">\(t\ne0\)</span>, also a strict minimum. The zero path is constant and gives a non-strict minimum. Each actual line therefore has a strict minimum, with a possibly line-dependent neighborhood.</p>
+<p>But <span class="math inline">\(f(t,2t^2)=-t^4&lt;0\)</span> and <span class="math inline">\(f(t,0)=3t^4&gt;0\)</span> for <span class="math inline">\(t\ne0\)</span>. Both paths approach zero. Hence <span class="math inline">\(\boxed{0\text{ is a saddle, not a local extremum}}\)</span>. The negative strip narrows between <span class="math inline">\(y=x^2\)</span> and <span class="math inline">\(y=3x^2\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e04/negative-strip.svg" class="img-fluid figure-img" style="width:95.0%" alt="Negative-value strip between two parabolas, its zero boundaries, a negative curved path and a fixed oblique line in finite windows."></p>
+<figcaption>Negative-value strip between two parabolas, its zero boundaries, a negative curved path and a fixed oblique line in finite windows.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e4-5" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-5">E4.5 — Two degenerate critical points</h2>
+<p>For <span class="math inline">\(f=x^6+x^2+y^6\)</span> and <span class="math inline">\(h=x^6-x^4+y^6\)</span>, verify that zero is a degenerate critical point and classify it in each case.</p>
+<details id="solution-ex-e4-5">
+<summary>
+Solution
+</summary>
+<p>Both gradients vanish at zero; <span class="math inline">\(H_f(0)=\operatorname{diag}(2,0)\)</span> and <span class="math inline">\(H_h(0)=0\)</span>. Both determinants vanish, leaving the second-derivative test inconclusive. For <span class="math inline">\(f\)</span>, all terms are nonnegative, with equality only at zero. Thus zero is a strict absolute and local minimum, value <span class="math inline">\(0\)</span>.</p>
+<p>For <span class="math inline">\(h\)</span>, <span class="math inline">\(h(t,0)=t^4(t^2-1)&lt;0\)</span> for <span class="math inline">\(0&lt;|t|&lt;1\)</span>, whereas <span class="math inline">\(h(0,t)=t^6&gt;0\)</span>. Thus zero is a saddle of <span class="math inline">\(h\)</span>. The shared degeneracy does not determine the classification.</p>
+</details>
+</section>
+<section id="ex-e4-6" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-6">E4.6 — A unique local maximum without a global maximum</h2>
+<p>For <span class="math inline">\(f(x,y)=5ye^x-e^{5x}-y^5\)</span>: (a) find its critical points and local classification; (b) examine the <span class="math inline">\(y\)</span>-axis restriction and decide whether its local maximum is global.</p>
+<details id="solution-ex-e4-6">
+<summary>
+Solution
+</summary>
+<p>The gradient equations are <span class="math inline">\(5ye^x-5e^{5x}=0\)</span>, <span class="math inline">\(5e^x-5y^4=0\)</span>. They imply <span class="math inline">\(y=e^{4x}&gt;0\)</span> and <span class="math inline">\(e^x=y^4=e^{16x}\)</span>, hence the unique critical point <span class="math inline">\((0,1)\)</span>. Its Hessian is <span class="math display">\[
+H_f(0,1)=\begin{pmatrix}-20&amp;5\\5&amp;-20\end{pmatrix},\qquad D=375&gt;0.
+\]</span> Negative definiteness gives a strict local maximum of value <span class="math inline">\(\boxed{3}\)</span>. But <span class="math inline">\(f(0,y)=5y-1-y^5\)</span> tends to <span class="math inline">\(-\infty\)</span> as <span class="math inline">\(y\to+\infty\)</span> and to <span class="math inline">\(+\infty\)</span> as <span class="math inline">\(y\to-\infty\)</span>. There is neither absolute maximum nor absolute minimum. In particular, the unique local maximum is not global.</p>
+</details>
+</section>
+<section id="ex-e4-7" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-7">E4.7 — An entire segment of minimizers</h2>
+<p>Find the absolute extrema of <span class="math inline">\(f(x,y)=(x-y)^2\)</span> on <span class="math inline">\(D=\{0\le x\le6,\ 0\le y\le12-2x\}\)</span>. Give all attaining points.</p>
+<details id="solution-ex-e4-7">
+<summary>
+Solution
+</summary>
+<p>The triangle with vertices <span class="math inline">\((0,0),(6,0),(0,12)\)</span> is nonempty, closed and bounded; <span class="math inline">\(f\)</span> is continuous, so the extreme-value theorem ensures attainment. Nonnegativity and the zero set <span class="math inline">\(x=y\)</span> give <span class="math display">\[
+\boxed{\min_D f=0\text{ at }(t,t),\quad0\le t\le4}.
+\]</span> The gradient <span class="math inline">\(2(x-y)(1,-1)\)</span> confirms the entire interior stationary segment has value zero. On the edges:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametrization</th>
+<th>Restriction</th>
+<th>Interior stationary parameter</th>
+<th>Endpoint values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((t,0)\)</span>, <span class="math inline">\(0\le t\le6\)</span></td>
+<td><span class="math inline">\(t^2\)</span></td>
+<td>None</td>
+<td><span class="math inline">\(0,36\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\((0,t)\)</span>, <span class="math inline">\(0\le t\le12\)</span></td>
+<td><span class="math inline">\(t^2\)</span></td>
+<td>None</td>
+<td><span class="math inline">\(0,144\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((t,12-2t)\)</span>, <span class="math inline">\(0\le t\le6\)</span></td>
+<td><span class="math inline">\((3t-12)^2\)</span></td>
+<td><span class="math inline">\(t=4\)</span>, value <span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(144,36\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Comparing all candidates yields <span class="math inline">\(\boxed{\max_D f=144\text{ only at }(0,12)}\)</span>. Independently <span class="math inline">\(-12\le x-y\le6\)</span> throughout the triangle, with the larger absolute bound attained only at that vertex.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e04/minimizer-segment.svg" class="img-fluid figure-img" style="width:95.0%" alt="Closed triangle with the entire closed diagonal segment of minimizers and unique maximum vertex, drawn at equal scales."></p>
+<figcaption>Closed triangle with the entire closed diagonal segment of minimizers and unique maximum vertex, drawn at equal scales.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e4-8" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-8">E4.8 — Extrema without differentiability</h2>
+<p>Find the greatest and least values of <span class="math inline">\(f(x,y)=|x|+|y|\)</span> on <span class="math inline">\(D=\{|x|\le1,\ |y|\le1\}\)</span>, and all attaining points.</p>
+<details id="solution-ex-e4-8">
+<summary>
+Solution
+</summary>
+<p>The square is nonempty, closed and bounded. Continuity of <span class="math inline">\(f\)</span> and the extreme-value theorem ensure attainment. The bounds <span class="math inline">\(0\le|x|+|y|\le2\)</span> are sharp. Lower equality requires <span class="math inline">\(x=y=0\)</span>; upper equality requires <span class="math inline">\(|x|=|y|=1\)</span>. Thus <span class="math display">\[
+\boxed{\min_D f=0\text{ only at }(0,0)},\qquad
+\boxed{\max_D f=2\text{ at the four corners }(\pm1,\pm1)}.
+\]</span> The interior minimum is not differentiable: the origin’s <span class="math inline">\(x\)</span> difference quotient is <span class="math inline">\(|t|/t\)</span>, with unequal one-sided limits. Differentiability fails on both axes; off them the gradient components are <span class="math inline">\(\pm1\)</span> and cannot vanish. Zero is critical under the course definition but not stationary. The corner maxima are relative to the square, not interior stationary points.</p>
+</details>
+</section>
+<section id="ex-e4-9" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-9">E4.9 — Maximum product with a positive sum condition</h2>
+<p>Find positive numbers <span class="math inline">\(x,y,z\)</span> with <span class="math inline">\(x+y+z=18\)</span> whose product is greatest. Use elimination to justify the global conclusion.</p>
+<details id="solution-ex-e4-9">
+<summary>
+Solution
+</summary>
+<p>Eliminate <span class="math inline">\(z=18-x-y\)</span>. The original domain <span class="math inline">\(x&gt;0,y&gt;0,x+y&lt;18\)</span> is bounded but not closed. Extend <span class="math inline">\(F(x,y)=xy(18-x-y)\)</span> continuously to the nonempty, closed and bounded triangle <span class="math inline">\(K=\{x\ge0,y\ge0,x+y\le18\}\)</span>. The extreme-value theorem gives a maximum there, and <span class="math inline">\(F=0\)</span> on every edge.</p>
+<p>At an interior stationary point, <span class="math display">\[
+F_x=y(18-2x-y)=0,\qquad F_y=x(18-x-2y)=0.
+\]</span> Positivity allows division by <span class="math inline">\(x,y\)</span>, giving <span class="math inline">\(2x+y=18\)</span>, <span class="math inline">\(x+2y=18\)</span>, hence <span class="math inline">\(x=y=z=6\)</span>. This candidate has positive value <span class="math inline">\(216\)</span>, so the maximum on <span class="math inline">\(K\)</span> cannot lie on its boundary. It must occur at this unique interior candidate, which belongs to the original domain. Therefore <span class="math display">\[
+\boxed{x=y=z=6,\qquad\max xyz=216}.
+\]</span> The original positive domain itself is not closed, so the extreme-value theorem does not apply directly to it. Its infimum is zero, unattained: <span class="math inline">\((t,9,9-t)\)</span> approaches that value as <span class="math inline">\(t\downarrow0\)</span>.</p>
+</details>
+</section>
+<section id="ex-e4-10" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-10">E4.10 — Three boundary pieces and an interior comparison</h2>
+<p>Find the absolute extrema of <span class="math display">\[
+f(x,y)=x^2+y^2-2x-2y+2
+\]</span> on <span class="math inline">\(T=\{(x,y):y/2\le x\le3-\sqrt{2y},\ 0\le y\le2\}\)</span>, giving all attaining points.</p>
+<details id="solution-ex-e4-10">
+<summary>
+Solution
+</summary>
+<p>The region is nonempty, closed and bounded, so continuity and the extreme-value theorem ensure attainment. Since <span class="math inline">\(f=(x-1)^2+(y-1)^2\)</span>, its only ambient stationary point is <span class="math inline">\((1,1)\)</span>. It lies strictly inside: <span class="math inline">\(1/2&lt;1&lt;3-\sqrt2\)</span> and <span class="math inline">\(0&lt;1&lt;2\)</span>. Its value is <span class="math inline">\(0\)</span>.</p>
+<p>The bottom boundary joins <span class="math inline">\((0,0)\)</span> to <span class="math inline">\((3,0)\)</span>. The left boundary <span class="math inline">\(x=y/2\)</span> and right boundary <span class="math inline">\(x=3-\sqrt{2y}\)</span> meet at <span class="math inline">\((1,2)\)</span>; there is no additional top segment. Parametrize every piece:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece and range</th>
+<th>Restriction <span class="math inline">\(g(t)\)</span></th>
+<th>Derivative; interior stationary parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((t,0)\)</span>, <span class="math inline">\(0\le t\le3\)</span></td>
+<td><span class="math inline">\((t-1)^2+1\)</span></td>
+<td><span class="math inline">\(2(t-1)\)</span>; <span class="math inline">\(t=1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\((t,2t)\)</span>, <span class="math inline">\(0\le t\le1\)</span></td>
+<td><span class="math inline">\(5t^2-6t+2\)</span></td>
+<td><span class="math inline">\(10t-6\)</span>; <span class="math inline">\(t=3/5\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((3-t,t^2/2)\)</span>, <span class="math inline">\(0\le t\le2\)</span></td>
+<td><span class="math inline">\(t^4/4-4t+5\)</span></td>
+<td><span class="math inline">\(t^3-4\)</span>; <span class="math inline">\(t=c=\sqrt[3]4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The curved parametrization has velocity <span class="math inline">\((-1,t)\ne0\)</span>, including at its bottom endpoint. Its derivative <span class="math inline">\(t^3-4\)</span> is strictly increasing, with exactly one root in <span class="math inline">\((0,2)\)</span>. At that root the value is <span class="math inline">\(5-3c\)</span>, using <span class="math inline">\(c^3=4\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Candidate</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interior <span class="math inline">\((1,1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td>Bottom <span class="math inline">\((1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="odd">
+<td>Oblique <span class="math inline">\((3/5,6/5)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/5\)</span></td>
+</tr>
+<tr class="even">
+<td>Arc <span class="math inline">\((3-c,c^2/2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5-3c\)</span></td>
+</tr>
+<tr class="odd">
+<td>Join <span class="math inline">\((0,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr class="even">
+<td>Join <span class="math inline">\((3,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr class="odd">
+<td>Join <span class="math inline">\((1,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Exactly <span class="math inline">\(1&lt;c&lt;5/3\)</span>, since <span class="math inline">\(1&lt;4&lt;(5/3)^3\)</span>, so <span class="math inline">\(0&lt;5-3c&lt;2\)</span>. Comparison gives <span class="math display">\[
+\boxed{\min_T f=0\text{ only at }(1,1)},\qquad
+\boxed{\max_T f=5\text{ only at }(3,0)}.
+\]</span> Uniqueness follows from the squared-distance zero set and the complete candidate table. No multiplier method or numerical cubic solver is needed.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e04/three-piece-boundary.svg" class="img-fluid figure-img" style="width:95.0%" alt="Exact closed region with bottom, oblique segment and selected parabolic arc only. All boundary and interior candidates are marked at equal scales."></p>
+<figcaption>Exact closed region with bottom, oblique segment and selected parabolic arc only. All boundary and interior candidates are marked at equal scales.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e4-11" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-11">E4.11 — A mixed quadratic</h2>
+<p>Find and classify the critical point of <span class="math inline">\(f(x,y)=3x^2+2xy+2x+y^2+y+4\)</span>.</p>
+<details id="solution-ex-e4-11">
+<summary>
+Solution
+</summary>
+<p>The smooth polynomial’s equations are <span class="math inline">\(6x+2y+2=0\)</span> and <span class="math inline">\(2x+2y+1=0\)</span>, yielding <span class="math inline">\(x=y=-1/4\)</span>. The constant Hessian <span class="math display">\[
+H_f=\begin{pmatrix}6&amp;2\\2&amp;2\end{pmatrix},\qquad D=8&gt;0
+\]</span> is positive definite. Thus <span class="math inline">\(\boxed{(-1/4,-1/4)\text{ is a strict local minimum},\ f=29/8}\)</span>. Independently, with <span class="math inline">\(u=x+1/4\)</span>, <span class="math inline">\(v=y+1/4\)</span>, <span class="math display">\[
+f=29/8+3u^2+2uv+v^2=29/8+2u^2+(u+v)^2.
+\]</span> It is also the unique absolute minimum; there are no other critical points.</p>
+</details>
+</section>
+<section id="ex-e4-12" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-12">E4.12 — Maximum, minimum and saddles in one polynomial</h2>
+<p>Find and classify all critical points of <span class="math inline">\(f(x,y)=y^3+3x^2y-6x^2-6y^2+2\)</span>, giving the local extreme values.</p>
+<details id="solution-ex-e4-12">
+<summary>
+Solution
+</summary>
+<p>The equations are <span class="math inline">\(6x(y-2)=0\)</span> and <span class="math inline">\(3(x^2+y(y-4))=0\)</span>. For <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=0\)</span> or <span class="math inline">\(4\)</span>. For <span class="math inline">\(y=2\)</span>, <span class="math inline">\(x=\pm2\)</span>. These branches exhaust stationarity without dividing by a zero factor. The Hessian is <span class="math display">\[
+H_f(x,y)=\begin{pmatrix}6y-12&amp;6x\\6x&amp;6y-12\end{pmatrix}.
+\]</span> At <span class="math inline">\((0,0)\)</span> it is <span class="math inline">\(-12I\)</span>, giving a strict local maximum of value <span class="math inline">\(\boxed{2}\)</span>. At <span class="math inline">\((0,4)\)</span> it is <span class="math inline">\(12I\)</span>, giving a strict local minimum of value <span class="math inline">\(\boxed{-30}\)</span>. At <span class="math inline">\((\pm2,2)\)</span> its determinant is <span class="math inline">\(-144\)</span>, giving saddles (both value <span class="math inline">\(-14\)</span>). No other local extrema exist. There are no global extrema on the plane: <span class="math inline">\(f(0,y)=y^3-6y^2+2\)</span> is unbounded above and below.</p>
+</details>
+</section>
+<section id="ex-e4-13" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-13">E4.13 — A quartic with three stationary points</h2>
+<p>Find stationary points and local extrema of <span class="math inline">\(f(x,y)=x^4-2x^2+y^2-2\)</span>, identifying any saddle and giving the extreme values.</p>
+<details id="solution-ex-e4-13">
+<summary>
+Solution
+</summary>
+<p>The equations <span class="math inline">\(4x(x^2-1)=0\)</span>, <span class="math inline">\(2y=0\)</span> give <span class="math inline">\((0,0),(1,0),(-1,0)\)</span>. The Hessian is <span class="math inline">\(\operatorname{diag}(12x^2-4,2)\)</span>. At zero it has opposite signs, giving a saddle (value <span class="math inline">\(-2\)</span>). At <span class="math inline">\((\pm1,0)\)</span> it is <span class="math inline">\(\operatorname{diag}(8,2)&gt;0\)</span>, giving strict local minima, both value <span class="math inline">\(\boxed{-3}\)</span>. There are no local maxima. Independently <span class="math display">\[
+f=(x^2-1)^2+y^2-3\ge-3,
+\]</span> so these are exactly the absolute minimizers too. Local strictness is compatible with another minimizer a positive distance away.</p>
+</details>
+</section>
+<section id="ex-e4-14" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e4-14">E4.14 — Radial extrema with inconclusive Hessians</h2>
+<p>For <span class="math inline">\(f(x,y)=\cos(x^2+y^2)\)</span>, check and classify <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((\sqrt{\pi/2},\sqrt{\pi/2})\)</span> and <span class="math inline">\((0,\sqrt\pi)\)</span>. Compute their Hessians, state what the Hessian test concludes, and distinguish strict from non-strict extrema. No full stationary-set search is requested.</p>
+<details id="solution-ex-e4-14">
+<summary>
+Solution
+</summary>
+<p>Write <span class="math inline">\(s=x^2+y^2\)</span> and <span class="math inline">\(p=(x,y)^T\)</span>. Then <span class="math display">\[
+\nabla f=-2\sin(s)p,\qquad H_f=-2\sin(s)I-4\cos(s)pp^T.
+\]</span> At zero both gradient and Hessian vanish. At the other points <span class="math inline">\(s=\pi\)</span>, giving gradient zero and <span class="math inline">\(H_f=4pp^T\)</span>. With <span class="math inline">\(b=(\sqrt{\pi/2},\sqrt{\pi/2})\)</span>, <span class="math inline">\(c=(0,\sqrt\pi)\)</span>, <span class="math display">\[
+H_f(0)=0,\quad H_f(b)=\begin{pmatrix}2\pi&amp;2\pi\\2\pi&amp;2\pi\end{pmatrix},\quad
+H_f(c)=\begin{pmatrix}0&amp;0\\0&amp;4\pi\end{pmatrix}.
+\]</span> Every determinant is zero; the last two matrices are rank-one positive semidefinite. The test is inconclusive at all three.</p>
+<p>Direct values classify them. Since <span class="math inline">\(\cos s\le1\)</span> and <span class="math inline">\(0&lt;s&lt;2\pi\)</span> implies <span class="math inline">\(\cos s&lt;1\)</span>, zero is a strict local maximum of value <span class="math inline">\(1\)</span>, also an absolute maximum (not the only one globally). Since <span class="math inline">\(\cos s\ge-1\)</span> with equality on <span class="math inline">\(s=\pi\)</span>, <span class="math inline">\(b,c\)</span> are non-strict local and absolute minima of value <span class="math inline">\(-1\)</span>. Distinct points on the same circle occur arbitrarily near either, preventing strictness; nearby radial perturbations give larger values. None of the three is a saddle.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e04/critical-circle.svg" class="img-fluid figure-img" style="width:95.0%" alt="Origin and the selected points on the first minimum circle, with a circle tangent. The finite window does not display all critical circles."></p>
+<figcaption>Origin and the selected points on the first minimum circle, with a circle tangent. The finite window does not display all critical circles.</figcaption>
+</figure>
+</div>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

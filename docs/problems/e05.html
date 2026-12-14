@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>E5 — Constrained and miscellaneous optimization – Cálculo II</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5a1d8dd75ad88f044ad13953e407f1c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="e01.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Cálculo II</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/index.html"> 
+<span class="menu-text">Theory units</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../problems/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Exercises</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ex-e5-1" id="toc-ex-e5-1" class="nav-link active" data-scroll-target="#ex-e5-1">E5.1 — A linear objective on an ellipse</a></li>
+  <li><a href="#ex-e5-2" id="toc-ex-e5-2" class="nav-link" data-scroll-target="#ex-e5-2">E5.2 — A constrained minimum</a></li>
+  <li><a href="#ex-e5-3" id="toc-ex-e5-3" class="nav-link" data-scroll-target="#ex-e5-3">E5.3 — A noncompact regular constraint with no extrema</a></li>
+  <li><a href="#ex-e5-4" id="toc-ex-e5-4" class="nav-link" data-scroll-target="#ex-e5-4">E5.4 — Retaining zero-coordinate branches</a></li>
+  <li><a href="#ex-e5-5" id="toc-ex-e5-5" class="nav-link" data-scroll-target="#ex-e5-5">E5.5 — Interior and boundary candidates on a ball</a></li>
+  <li><a href="#ex-e5-6" id="toc-ex-e5-6" class="nav-link" data-scroll-target="#ex-e5-6">E5.6 — A ball with no interior stationary point</a></li>
+  <li><a href="#ex-e5-7" id="toc-ex-e5-7" class="nav-link" data-scroll-target="#ex-e5-7">E5.7 — An open-top box</a></li>
+  <li><a href="#ex-e5-8" id="toc-ex-e5-8" class="nav-link" data-scroll-target="#ex-e5-8">E5.8 — Nearest point on the intersection of two planes</a></li>
+  <li><a href="#ex-e5-9" id="toc-ex-e5-9" class="nav-link" data-scroll-target="#ex-e5-9">E5.9 — A quadratic objective with two regular constraints</a></li>
+  <li><a href="#ex-e5-10" id="toc-ex-e5-10" class="nav-link" data-scroll-target="#ex-e5-10">E5.10 — Checking which extrema actually exist</a></li>
+  <li><a href="#ex-e5-11" id="toc-ex-e5-11" class="nav-link" data-scroll-target="#ex-e5-11">E5.11 — Stationary candidates which are not extrema</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="e05.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">E5 — Constrained and miscellaneous optimization</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="ex-e5-1" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-1">E5.1 — A linear objective on an ellipse</h2>
+<p>Find the extrema of <span class="math inline">\(f(x,y)=3x+2y\)</span> subject to <span class="math inline">\(2x^2+3y^2=3\)</span>.</p>
+<details id="solution-ex-e5-1">
+<summary>
+Solution
+</summary>
+<p>The ellipse is nonempty and compact; <span class="math inline">\(f\)</span> is continuous. The constraint gradient <span class="math inline">\((4x,6y)\)</span> is never zero there, so every local extremum satisfies <span class="math display">\[
+3=4\lambda x,\quad2=6\lambda y,\quad2x^2+3y^2=3.
+\]</span> The first equation rules out <span class="math inline">\(\lambda=0\)</span>. Substituting <span class="math inline">\(x=3/(4\lambda)\)</span>, <span class="math inline">\(y=1/(3\lambda)\)</span> gives <span class="math inline">\(35/(24\lambda^2)=3\)</span>, so <span class="math inline">\(\lambda=\pm\sqrt{70}/12\)</span>. Thus the two candidates are <span class="math display">\[
+p_\pm=\pm\frac{(9,4)}{\sqrt{70}},\qquad f(p_\pm)=\pm\frac{\sqrt{70}}2.
+\]</span> Comparison gives <span class="math inline">\(\boxed{\max f=\sqrt{70}/2\text{ at }p_+}\)</span> and <span class="math inline">\(\boxed{\min f=-\sqrt{70}/2\text{ at }p_-}\)</span>. They are also the only local extrema and are strict locally on the ellipse.</p>
+<p>Independently, Cauchy–Schwarz gives <span class="math display">\[
+|3x+2y|\le\sqrt{9/2+4/3}\sqrt{2x^2+3y^2}=\sqrt{70}/2.
+\]</span> Its equality directions yield exactly the same points, verifying the values and geometry of tangent objective lines.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/ellipse-tangency.svg" class="img-fluid figure-img" style="width:95.0%" alt="Equal-scale ellipse with both extrema, tangent objective lines and constraint normal directions. Arrow lengths do not encode gradient magnitudes."></p>
+<figcaption>Equal-scale ellipse with both extrema, tangent objective lines and constraint normal directions. Arrow lengths do not encode gradient magnitudes.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e5-2" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-2">E5.2 — A constrained minimum</h2>
+<p>Minimize <span class="math inline">\(f(x,y)=x^2+y^2\)</span> subject to <span class="math inline">\((xy)^2-2xy=-1\)</span>.</p>
+<details id="solution-ex-e5-2">
+<summary>
+Solution
+</summary>
+<p>For the displayed defining function <span class="math inline">\(g=(xy)^2-2xy\)</span>, <span class="math display">\[
+\nabla g=2(xy-1)(y,x).
+\]</span> The constraint is equivalent to <span class="math inline">\((xy-1)^2=0\)</span>, hence to <span class="math inline">\(xy=1\)</span>. Therefore <span class="math inline">\(\nabla g=0\)</span> everywhere feasible. The original multiplier equations would require <span class="math inline">\(\nabla f=0\)</span>, impossible since <span class="math inline">\((0,0)\)</span> is not feasible. The theorem cannot be applied using this representation; that does not imply nonexistence of a minimum.</p>
+<p>Use the equivalent regular equation <span class="math inline">\(q=xy=1\)</span>, with <span class="math inline">\(\nabla q=(y,x)\ne0\)</span>. Its equations are <span class="math inline">\(2x=\lambda y\)</span>, <span class="math inline">\(2y=\lambda x\)</span>, <span class="math inline">\(xy=1\)</span>. Neither coordinate vanishes, and multiplying the first two equations by <span class="math inline">\(x,y\)</span> gives <span class="math inline">\(x^2=y^2\)</span>. Since <span class="math inline">\(xy=1&gt;0\)</span>, <span class="math inline">\(x=y=\pm1\)</span>, with <span class="math inline">\(\lambda=2\)</span>. Finally, <span class="math display">\[
+x^2+y^2=(x-y)^2+2xy\ge2,
+\]</span> with equality precisely at those two points. Thus <span class="math inline">\(\boxed{\min f=2\text{ at }(1,1),(-1,-1)}\)</span>, globally, despite the noncompact feasible set. Along <span class="math inline">\((t,1/t)\)</span> with <span class="math inline">\(t\to\infty\)</span> the objective diverges, so there is no maximum. Each minimizer is strict locally on its branch.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/singular-representation.svg" class="img-fluid figure-img" style="width:95.0%" alt="Both branches of the equivalent regular hyperbola, both minimizers and the radius square-root-two circle."></p>
+<figcaption>Both branches of the equivalent regular hyperbola, both minimizers and the radius square-root-two circle.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e5-3" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-3">E5.3 — A noncompact regular constraint with no extrema</h2>
+<p>Determine the extrema of <span class="math inline">\(f(x,y)=x-y\)</span> subject to <span class="math inline">\(x^2-y^2=2\)</span>.</p>
+<details id="solution-ex-e5-3">
+<summary>
+Solution
+</summary>
+<p>The constraint is regular, since <span class="math inline">\((2x,-2y)\)</span> cannot vanish on this level. Put <span class="math inline">\(u=x-y\)</span>, <span class="math inline">\(v=x+y\)</span>; the constraint becomes <span class="math inline">\(uv=2\)</span>. Every <span class="math inline">\(u\ne0\)</span> gives exactly one feasible point <span class="math display">\[
+x=\frac12(u+2/u),\qquad y=\frac12(2/u-u),
+\]</span> and <span class="math inline">\(f=u\)</span>. On either interval <span class="math inline">\(u&gt;0\)</span> or <span class="math inline">\(u&lt;0\)</span> the restriction is strictly increasing, so there are no local extrema. Over the full curve it is unbounded above and below: <span class="math inline">\(u\to\pm\infty\)</span>. Thus <span class="math inline">\(\boxed{\text{no local or absolute extrema exist}}\)</span>. On the positive branch the infimum <span class="math inline">\(0\)</span> is unattained; on the negative branch the supremum <span class="math inline">\(0\)</span> is unattained, neither being a global bound over both branches.</p>
+<p>As a multiplier check, <span class="math inline">\(1=2\lambda x\)</span> and <span class="math inline">\(-1=-2\lambda y\)</span> force <span class="math inline">\(\lambda\ne0\)</span> and <span class="math inline">\(x=y\)</span>, contradicting the constraint. Regularity makes absence of stationary candidates consistent with absence of local extrema.</p>
+</details>
+</section>
+<section id="ex-e5-4" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-4">E5.4 — Retaining zero-coordinate branches</h2>
+<p>Minimize <span class="math inline">\(f(x,y)=xy^2\)</span> on <span class="math inline">\(x^2+y^2=1\)</span>.</p>
+<details id="solution-ex-e5-4">
+<summary>
+Solution
+</summary>
+<p>The circle is compact and regular; <span class="math inline">\(f\)</span> is smooth. The multiplier equations are <span class="math display">\[
+y^2=2\lambda x,\qquad2xy=2\lambda y,\qquad x^2+y^2=1.
+\]</span> If <span class="math inline">\(y=0\)</span>, then <span class="math inline">\(x=\pm1\)</span> and the first equation gives <span class="math inline">\(\lambda=0\)</span>; both values are zero. If <span class="math inline">\(y\ne0\)</span>, the second equation gives <span class="math inline">\(\lambda=x\)</span>. Then <span class="math inline">\(y^2=2x^2\)</span> and <span class="math inline">\(3x^2=1\)</span>, yielding <span class="math inline">\(x=\pm1/\sqrt3\)</span>, <span class="math inline">\(y=\pm\sqrt{2/3}\)</span>, with independent signs for <span class="math inline">\(y\)</span>. Their values are <span class="math inline">\(\pm2/(3\sqrt3)\)</span> according to the sign of <span class="math inline">\(x\)</span>. Comparison yields <span class="math display">\[
+\boxed{\min f=-\frac2{3\sqrt3}\text{ at }(-1/\sqrt3,\,\pm\sqrt{2/3})}.
+\]</span> The direct restriction <span class="math inline">\(f=x(1-x^2)\)</span>, <span class="math inline">\(-1\le x\le1\)</span>, has derivative <span class="math inline">\(1-3x^2\)</span>, confirming this global answer. The zero-valued candidates are not absolute minima. Locally on the circle <span class="math inline">\((1,0)\)</span> is a strict local minimum: <span class="math inline">\(x&gt;0\)</span> nearby and <span class="math inline">\(xy^2&gt;0\)</span> away from that point. Similarly <span class="math inline">\((-1,0)\)</span> is a strict local maximum with nearby negative values. These local observations do not change the requested absolute minimum.</p>
+</details>
+</section>
+<section id="ex-e5-5" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-5">E5.5 — Interior and boundary candidates on a ball</h2>
+<p>Find the greatest and least values of <span class="math inline">\(f(x,y,z)=xyz\)</span> on <span class="math inline">\(D=\{x^2+y^2+z^2\le1\}\)</span>, giving all attaining points.</p>
+<details id="solution-ex-e5-5">
+<summary>
+Solution
+</summary>
+<p>The ball is compact and nonempty and <span class="math inline">\(f\)</span> is continuous, so both extrema exist. In its interior, <span class="math inline">\(\nabla f=(yz,xz,xy)=0\)</span> exactly when at least two coordinates vanish. Thus the interior stationary set is the union of the three open axis segments, all with value zero.</p>
+<p>On the regular boundary sphere the multiplier equations are <span class="math display">\[
+yz=2\lambda x,\qquad xz=2\lambda y,\qquad xy=2\lambda z,\qquad
+x^2+y^2+z^2=1.
+\]</span> If a coordinate vanishes, its corresponding equation forces another to vanish; the six sphere-axis intersections are candidates with value zero and <span class="math inline">\(\lambda=0\)</span>. Otherwise multiply each equation by its corresponding coordinate to obtain <span class="math display">\[
+xyz=2\lambda x^2=2\lambda y^2=2\lambda z^2.
+\]</span> Now <span class="math inline">\(xyz\ne0\)</span> forces <span class="math inline">\(\lambda\ne0\)</span>, so <span class="math inline">\(x^2=y^2=z^2=1/3\)</span>. All eight choices <span class="math inline">\((\varepsilon_1,\varepsilon_2,\varepsilon_3)/\sqrt3\)</span>, <span class="math inline">\(\varepsilon_i\in\{-1,1\}\)</span>, are feasible candidates, with value <span class="math inline">\(\varepsilon_1\varepsilon_2\varepsilon_3/(3\sqrt3)\)</span>. Comparing with every zero-valued candidate gives <span class="math display">\[
+\boxed{\max_D f=\frac1{3\sqrt3}\text{ when }\varepsilon_1\varepsilon_2\varepsilon_3=1},\qquad
+\boxed{\min_D f=-\frac1{3\sqrt3}\text{ when }\varepsilon_1\varepsilon_2\varepsilon_3=-1}.
+\]</span> There are four attaining points for each bound. Independently, the nonnegative arithmetic-geometric mean inequality gives <span class="math display">\[
+|xyz|^2\le\left(\frac{x^2+y^2+z^2}{3}\right)^3\le\frac1{27},
+\]</span> with equality precisely when all three squared coordinates equal <span class="math inline">\(1/3\)</span>, verifying both completeness and values. The multiplier comparison already establishes the result without this optional check.</p>
+</details>
+</section>
+<section id="ex-e5-6" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-6">E5.6 — A ball with no interior stationary point</h2>
+<p>Determine the absolute extrema of <span class="math inline">\(f(x,y,z)=x+yz\)</span> on the closed unit ball, giving all attaining points.</p>
+<details id="solution-ex-e5-6">
+<summary>
+Solution
+</summary>
+<p>Compactness and continuity ensure attainment. Since <span class="math inline">\(\nabla f=(1,z,y)\)</span> has first component <span class="math inline">\(1\)</span>, there is no interior stationary point. On the regular sphere, <span class="math display">\[
+1=2\lambda x,\qquad z=2\lambda y,\qquad y=2\lambda z,\qquad
+x^2+y^2+z^2=1.
+\]</span> The first equation gives <span class="math inline">\(x\ne0\)</span>, <span class="math inline">\(\lambda\ne0\)</span>. If <span class="math inline">\(y=0\)</span>, then <span class="math inline">\(z=0\)</span> and <span class="math inline">\(x=\pm1\)</span>, <span class="math inline">\(\lambda=\pm1/2\)</span>. If <span class="math inline">\(y\ne0\)</span>, substitution in the last two derivative equations gives <span class="math inline">\(4\lambda^2=1\)</span>. For <span class="math inline">\(\lambda=1/2\)</span> the first equation forces <span class="math inline">\(x=1\)</span>; for <span class="math inline">\(\lambda=-1/2\)</span> it forces <span class="math inline">\(x=-1\)</span>. Either forces <span class="math inline">\(y=z=0\)</span> on the sphere, contradicting <span class="math inline">\(y\ne0\)</span>. Therefore the only boundary candidates are <span class="math inline">\((1,0,0)\)</span> and <span class="math inline">\((-1,0,0)\)</span>, values <span class="math inline">\(1,-1\)</span>.</p>
+<p>An independent bound on the whole ball verifies the global conclusion and uniqueness. Since <span class="math inline">\(|yz|\le(y^2+z^2)/2\le(1-x^2)/2\)</span>, <span class="math display">\[
+-1+\frac{(x+1)^2}{2}\le x+yz\le1-\frac{(x-1)^2}{2}.
+\]</span> Thus <span class="math display">\[
+\boxed{\max_D f=1\text{ only at }(1,0,0)},\qquad
+\boxed{\min_D f=-1\text{ only at }(-1,0,0)}.
+\]</span> For equality <span class="math inline">\(x=\pm1\)</span>, the ball forces the other two coordinates to vanish. No boundary second-order test is necessary.</p>
+</details>
+</section>
+<section id="ex-e5-7" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-7">E5.7 — An open-top box</h2>
+<p>An open-top rectangular box has total surface area <span class="math inline">\(16\,\mathrm{m}^2\)</span>. Find its positive dimensions for maximum volume.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/open-top-box.svg" class="img-fluid figure-img" style="width:65.0%" alt="Open-top rectangular box with positive base sides x and y and height z, in meters. One base and four sides are shown; there is no lid."></p>
+<figcaption>Open-top rectangular box with positive base sides x and y and height z, in meters. One base and four sides are shown; there is no lid.</figcaption>
+</figure>
+</div>
+<details id="solution-ex-e5-7">
+<summary>
+Solution
+</summary>
+<p>Let base sides be <span class="math inline">\(x,y&gt;0\)</span> and height <span class="math inline">\(z&gt;0\)</span>, in meters. The single base and four sides give <span class="math inline">\(xy+2xz+2yz=16\)</span>, and volume is <span class="math inline">\(V=xyz\)</span>. This positive feasible surface is noncompact, so a stationary calculation alone is insufficient.</p>
+<p>Its constraint gradient <span class="math inline">\((y+2z,x+2z,2x+2y)\)</span> is nonzero. The multiplier equations are <span class="math display">\[
+yz=\lambda(y+2z),\quad xz=\lambda(x+2z),\quad xy=2\lambda(x+y).
+\]</span> The first equation gives <span class="math inline">\(\lambda&gt;0\)</span>. Multiplying the first two by <span class="math inline">\(x,y\)</span> and comparing yields <span class="math inline">\(xz=yz\)</span>, hence <span class="math inline">\(x=y\)</span>. The third then gives <span class="math inline">\(\lambda=x/4\)</span>; substituting in the first gives <span class="math inline">\(z=x/2\)</span>. The area condition becomes <span class="math inline">\(3x^2=16\)</span>, so <span class="math display">\[
+\boxed{x=y=4/\sqrt3\ \mathrm m,\quad z=2/\sqrt3\ \mathrm m},\qquad
+\boxed{V=32/(3\sqrt3)\ \mathrm{m}^3}.
+\]</span> For a global check, put <span class="math inline">\(p=xy\in(0,16)\)</span>. Since <span class="math inline">\(x+y\ge2\sqrt p\)</span>, elimination gives <span class="math display">\[
+V=\frac{p(16-p)}{2(x+y)}\le\frac{\sqrt p(16-p)}4=:\psi(p).
+\]</span> Now <span class="math inline">\(\psi'(p)=(16-3p)/(8\sqrt p)\)</span>, positive before <span class="math inline">\(p=16/3\)</span> and negative after. Its endpoint limits are zero, so its unique maximum is <span class="math inline">\(32/(3\sqrt3)\)</span>. Equality in <span class="math inline">\(x+y\ge2\sqrt p\)</span> requires <span class="math inline">\(x=y\)</span>, recovering exactly the candidate dimensions. This proves the global maximum despite noncompactness and rules out better degenerating or escaping configurations.</p>
+</details>
+</section>
+<section id="ex-e5-8" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-8">E5.8 — Nearest point on the intersection of two planes</h2>
+<p>Find the point nearest the origin on the line defined by <span class="math inline">\(x+2y+3z=0\)</span> and <span class="math inline">\(2x+3y+z=4\)</span>.</p>
+<details id="solution-ex-e5-8">
+<summary>
+Solution
+</summary>
+<p>Minimize squared distance <span class="math inline">\(F=x^2+y^2+z^2\)</span>, which has the same minimizers as distance. The constant constraint normals <span class="math inline">\(n_1=(1,2,3)\)</span> and <span class="math inline">\(n_2=(2,3,1)\)</span> are independent. The two-multiplier condition <span class="math inline">\(2p=\lambda n_1+\mu n_2\)</span> is equivalently <span class="math inline">\(p=\alpha n_1+\beta n_2\)</span>. Imposing both constraints gives <span class="math display">\[
+14\alpha+11\beta=0,\qquad11\alpha+14\beta=4.
+\]</span> The determinant is <span class="math inline">\(196-121=75\)</span>, so <span class="math inline">\(\alpha=-44/75\)</span>, <span class="math inline">\(\beta=56/75\)</span>, and <span class="math display">\[
+\boxed{p=(68,80,-76)/75}.
+\]</span> Direct substitution gives <span class="math inline">\(n_1\cdot p=0\)</span>, <span class="math inline">\(n_2\cdot p=4\)</span>. The direction of the feasible line is <span class="math inline">\(d=n_1\times n_2=(-7,5,-1)\)</span> and <span class="math inline">\(p\cdot d=0\)</span>. Every feasible point is <span class="math inline">\(p+td\)</span>, and <span class="math display">\[
+\|p+td\|^2=\|p\|^2+t^2\|d\|^2=\frac{224}{75}+75t^2.
+\]</span> Thus this is the unique strict absolute minimum, with distance <span class="math inline">\(\sqrt{224/75}=4\sqrt{42}/15\)</span>. Existence follows from this exact quadratic restriction, not from compactness of the unbounded line. There is no farthest point, since the same quadratic tends to infinity.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/nearest-point.svg" class="img-fluid figure-img" style="width:95.0%" alt="Finite patches of two planes, their intersection line and the nearest point, with a perpendicular origin-to-point vector. The line is unbounded."></p>
+<figcaption>Finite patches of two planes, their intersection line and the nearest point, with a perpendicular origin-to-point vector. The line is unbounded.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e5-9" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-9">E5.9 — A quadratic objective with two regular constraints</h2>
+<p>Find the extreme values of <span class="math inline">\(f(x,y,z)=xy+z^2\)</span> subject to <span class="math inline">\(x^2+y^2+z^2=4\)</span> and <span class="math inline">\(y-x=0\)</span>, giving all attaining points.</p>
+<details id="solution-ex-e5-9">
+<summary>
+Solution
+</summary>
+<p>The feasible set is a nonempty closed subset of the radius-two sphere, hence compact. The constraint normals are <span class="math inline">\((2x,2y,2z)\)</span> and <span class="math inline">\((-1,1,0)\)</span>. On <span class="math inline">\(y=x\)</span>, dependence would require <span class="math inline">\(2x=-c\)</span>, <span class="math inline">\(2x=c\)</span>, <span class="math inline">\(2z=0\)</span>, forcing <span class="math inline">\(x=y=z=0\)</span>, impossible on the sphere. Thus they are independent everywhere feasible.</p>
+<p>The multiplier equations are <span class="math display">\[
+y=2\lambda x-\mu,\qquad x=2\lambda y+\mu,\qquad
+2z=2\lambda z,\qquad y=x,\qquad2x^2+z^2=4.
+\]</span> Adding the first two gives <span class="math inline">\(x(1-2\lambda)=0\)</span>, and the third gives <span class="math inline">\(z(1-\lambda)=0\)</span>. If <span class="math inline">\(x=0\)</span>, then <span class="math inline">\(y=0\)</span>, <span class="math inline">\(z=\pm2\)</span>, <span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(\mu=0\)</span>, with value <span class="math inline">\(4\)</span>. If <span class="math inline">\(x\ne0\)</span>, then <span class="math inline">\(\lambda=1/2\)</span>, <span class="math inline">\(z=0\)</span>, <span class="math inline">\(x=y=\pm\sqrt2\)</span>, <span class="math inline">\(\mu=0\)</span>, with value <span class="math inline">\(2\)</span>. These cases are exhaustive. Consequently <span class="math display">\[
+\boxed{\min f=2\text{ at }(\sqrt2,\sqrt2,0),(-\sqrt2,-\sqrt2,0)},\qquad
+\boxed{\max f=4\text{ at }(0,0,\pm2)}.
+\]</span> Independently, substituting <span class="math inline">\(y=x\)</span> into the constraint and objective gives <span class="math inline">\(f=x^2+z^2=4-x^2\)</span>, where <span class="math inline">\(0\le x^2\le2\)</span>. This proves the range and all equality cases directly, and shows these candidates are the only local extrema on the feasible circle as well.</p>
+</details>
+</section>
+<section id="ex-e5-10" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-10">E5.10 — Checking which extrema actually exist</h2>
+<p>Determine which absolute extrema of <span class="math inline">\(f(x,y)=e^{xy}\)</span> exist subject to <span class="math inline">\(x^3+y^3=16\)</span>, and locate any that do. Justify both attainment and any failure of attainment.</p>
+<details id="solution-ex-e5-10">
+<summary>
+Solution
+</summary>
+<p>Since exponential is strictly increasing, maximize/minimize <span class="math inline">\(q(x,y)=xy\)</span> first. The constraint is regular: <span class="math inline">\((3x^2,3y^2)\)</span> never vanishes on this level. The multiplier equations for <span class="math inline">\(q\)</span> are <span class="math display">\[
+y=3\lambda x^2,\qquad x=3\lambda y^2,\qquad x^3+y^3=16.
+\]</span> A zero coordinate is impossible in these equations, and <span class="math inline">\(\lambda=0\)</span> would force both coordinates zero. Multiplying the first two equations by <span class="math inline">\(x,y\)</span>, respectively, gives <span class="math inline">\(xy=3\lambda x^3=3\lambda y^3\)</span>. Hence <span class="math inline">\(x=y\)</span>, and the constraint gives the unique stationary candidate <span class="math inline">\((2,2)\)</span>, with <span class="math inline">\(q=4\)</span> and <span class="math inline">\(f=e^4\)</span>.</p>
+<p>To prove it is a global maximum, if <span class="math inline">\(xy\le0\)</span> then certainly <span class="math inline">\(xy&lt;4\)</span>. If <span class="math inline">\(xy&gt;0\)</span>, both variables have the same sign; their positive cube sum forces both to be positive. Then <span class="math display">\[
+16=x^3+y^3\ge2\sqrt{x^3y^3}=2(xy)^{3/2},
+\]</span> so <span class="math inline">\(xy\le4\)</span>, with equality exactly when <span class="math inline">\(x=y=2\)</span>. The inequality follows from <span class="math inline">\((x^{3/2}-y^{3/2})^2\ge0\)</span>. Thus <span class="math display">\[
+\boxed{\max f=e^4\text{ only at }(2,2)}.
+\]</span> For <span class="math inline">\(t&gt;0\)</span> tending to infinity, take <span class="math inline">\(x=t\)</span>, <span class="math inline">\(y=\sqrt[3]{16-t^3}\)</span>, using the real cube root. These points are feasible, <span class="math inline">\(y/t=\sqrt[3]{16/t^3-1}\to-1\)</span>, and hence <span class="math inline">\(xy\to-\infty\)</span>. Therefore <span class="math inline">\(e^{xy}\to0\)</span>, while <span class="math inline">\(e^{xy}&gt;0\)</span> at every feasible point. Thus <span class="math display">\[
+\boxed{\inf f=0\text{ and no minimum is attained}}.
+\]</span> No other local extremum exists: regularity makes every local extremum stationary, and the only candidate is the strict global maximum already found.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/noncompact-curve.svg" class="img-fluid figure-img" style="width:95.0%" alt="Finite equal-scale window of the unbounded feasible curve, its maximum point, asymptote and escaping tails. The infimum zero is not attained."></p>
+<figcaption>Finite equal-scale window of the unbounded feasible curve, its maximum point, asymptote and escaping tails. The infimum zero is not attained.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e5-11" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e5-11">E5.11 — Stationary candidates which are not extrema</h2>
+<p>Find all local and absolute extrema of <span class="math inline">\(f(x,y)=x^3+y^3\)</span> on <span class="math inline">\(x^4+y^4=1\)</span>.</p>
+<details id="solution-ex-e5-11">
+<summary>
+Solution
+</summary>
+<p>The curve is nonempty, closed and bounded. Its gradient <span class="math inline">\((4x^3,4y^3)\)</span> is nonzero everywhere feasible, so continuity guarantees global extrema and the multiplier theorem applies to every local extremum. The correct equations are <span class="math display">\[
+3x^2=4\lambda x^3,\qquad3y^2=4\lambda y^3,\qquad x^4+y^4=1.
+\]</span> If <span class="math inline">\(x=0\)</span>, then <span class="math inline">\(y=\pm1\)</span>; if <span class="math inline">\(y=0\)</span>, then <span class="math inline">\(x=\pm1\)</span>. Each is a stationary candidate, with values <span class="math inline">\(1\)</span> or <span class="math inline">\(-1\)</span> according to the nonzero coordinate’s sign. If neither coordinate vanishes, division gives <span class="math inline">\(3=4\lambda x=4\lambda y\)</span>, so <span class="math inline">\(x=y\)</span> and <span class="math display">\[
+(x,y)=(c,c),(-c,-c),\quad c=2^{-1/4},\qquad
+f=2^{1/4},-2^{1/4},
+\]</span> respectively. This complete list and <span class="math inline">\(2^{1/4}&gt;1\)</span> establish <span class="math display">\[
+\begin{gathered}
+\boxed{\text{unique absolute maximum }2^{1/4}\text{ at }(c,c)},\\
+\boxed{\text{unique absolute minimum }-2^{1/4}\text{ at }(-c,-c)}.
+\end{gathered}
+\]</span> They are also strict local extrema. The four axis candidates need a separate local test. Near <span class="math inline">\((\varepsilon,0)\)</span>, <span class="math inline">\(\varepsilon\in\{-1,1\}\)</span>, parametrize the feasible curve by <span class="math display">\[
+x=\varepsilon(1-t^4)^{1/4},\qquad y=t,\qquad |t|&lt;1.
+\]</span> Then the change from the candidate value is <span class="math display">\[
+\Delta f=\varepsilon\bigl((1-t^4)^{3/4}-1\bigr)+t^3.
+\]</span> For <span class="math inline">\(0\le s\le1/2\)</span>, the one-variable mean-value theorem applied to <span class="math inline">\((1-s)^{3/4}\)</span> gives <span class="math display">\[
+\left|(1-s)^{3/4}-1\right|\le Cs,
+\qquad C=\frac34\,2^{1/4}&gt;0,
+\]</span> since the magnitude of its derivative is <span class="math inline">\(\tfrac34(1-s)^{-1/4}\le C\)</span> on that interval. Substituting <span class="math inline">\(s=t^4\)</span>, for all sufficiently small nonzero <span class="math inline">\(t\)</span>, <span class="math display">\[
+\left|\frac{\varepsilon\bigl((1-t^4)^{3/4}-1\bigr)}{t^3}\right|
+\le C|t|\longrightarrow0.
+\]</span> Thus <span class="math inline">\(\Delta f/t^3\to1\)</span>, so <span class="math inline">\(\Delta f\)</span> has the sign of <span class="math inline">\(t^3\)</span> for sufficiently small nonzero <span class="math inline">\(t\)</span>. It is positive for sufficiently small <span class="math inline">\(t&gt;0\)</span> and negative for sufficiently small <span class="math inline">\(t&lt;0\)</span>. Neither <span class="math inline">\((1,0)\)</span> nor <span class="math inline">\((-1,0)\)</span> is a local extremum. Exchanging <span class="math inline">\(x,y\)</span> gives the same conclusion at <span class="math inline">\((0,\pm1)\)</span>. Therefore the two absolute extrema are <strong>all</strong> the local extrema; none of the four axis stationary candidates is an extremum.</p>
+<p>As an independent value check, put <span class="math inline">\(a=|x|^4\)</span>, <span class="math inline">\(b=|y|^4\)</span>, <span class="math inline">\(a+b=1\)</span>. The single-variable function <span class="math inline">\(a^{3/4}+(1-a)^{3/4}\)</span> has its unique maximum <span class="math inline">\(2^{1/4}\)</span> at <span class="math inline">\(a=1/2\)</span> (its derivative changes from positive to negative there). Hence <span class="math inline">\(|x^3+y^3|\le|x|^3+|y|^3\le2^{1/4}\)</span>, with equal-coordinate and equal-sign equality cases as above.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e05/feasible-variations.svg" class="img-fluid figure-img" style="width:95.0%" alt="Equal-scale feasible curve and all six stationary candidates. A separate magnified panel plots actual feasible changes near axis candidates on both sides, with positive and negative values."></p>
+<figcaption>Equal-scale feasible curve and all six stationary candidates. A separate magnified panel plots actual feasible changes near axis candidates on both sides, with positive and negative values.</figcaption>
+</figure>
+</div>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,33 @@
+/* Local to the E1 exercise page. Native details/summary provide disclosure. */
+main details {
+  margin: 1rem 0 2rem;
+  border-left: 2px solid #c8cdd2;
+  padding: .3rem 0 .3rem 1rem;
+}
+
+main summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+main summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+main details[open] summary {
+  margin-bottom: 1rem;
+}
+
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep long displays scrollable within the exercise on narrow screens. */
+main .math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

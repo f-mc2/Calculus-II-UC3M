@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>E2 — Differentiability, chain rule and gradient geometry – Cálculo II</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5a1d8dd75ad88f044ad13953e407f1c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="e01.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Cálculo II</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/index.html"> 
+<span class="menu-text">Theory units</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../problems/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Exercises</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ex-e2-1" id="toc-ex-e2-1" class="nav-link active" data-scroll-target="#ex-e2-1">E2.1 — A gradient on a restricted domain</a></li>
+  <li><a href="#ex-e2-2" id="toc-ex-e2-2" class="nav-link" data-scroll-target="#ex-e2-2">E2.2 — A derivative with three inputs and two outputs</a></li>
+  <li><a href="#ex-e2-3" id="toc-ex-e2-3" class="nav-link" data-scroll-target="#ex-e2-3">E2.3 — Recovering a point of tangency</a></li>
+  <li><a href="#ex-e2-4" id="toc-ex-e2-4" class="nav-link" data-scroll-target="#ex-e2-4">E2.4 — Differentiability with discontinuous partial derivatives</a></li>
+  <li><a href="#ex-e2-5" id="toc-ex-e2-5" class="nav-link" data-scroll-target="#ex-e2-5">E2.5 — Directional derivatives and a failed chain-rule hypothesis</a></li>
+  <li><a href="#ex-e2-6" id="toc-ex-e2-6" class="nav-link" data-scroll-target="#ex-e2-6">E2.6 — A rectangular chain-rule calculation</a></li>
+  <li><a href="#ex-e2-7" id="toc-ex-e2-7" class="nav-link" data-scroll-target="#ex-e2-7">E2.7 — A specified rate and the largest rate</a></li>
+  <li><a href="#ex-e2-8" id="toc-ex-e2-8" class="nav-link" data-scroll-target="#ex-e2-8">E2.8 — Parallel tangent planes to a level surface</a></li>
+  <li><a href="#ex-e2-9" id="toc-ex-e2-9" class="nav-link" data-scroll-target="#ex-e2-9">E2.9 — Oscillation at the first-order scale</a></li>
+  <li><a href="#ex-e2-10" id="toc-ex-e2-10" class="nav-link" data-scroll-target="#ex-e2-10">E2.10 — Differentiability from an exact remainder</a></li>
+  <li><a href="#ex-e2-11" id="toc-ex-e2-11" class="nav-link" data-scroll-target="#ex-e2-11">E2.11 — A differentiability threshold</a></li>
+  <li><a href="#ex-e2-12" id="toc-ex-e2-12" class="nav-link" data-scroll-target="#ex-e2-12">E2.12 — Rapid decay at a patched point</a></li>
+  <li><a href="#ex-e2-13" id="toc-ex-e2-13" class="nav-link" data-scroll-target="#ex-e2-13">E2.13 — Jacobian and gradient practice</a></li>
+  <li><a href="#ex-e2-14" id="toc-ex-e2-14" class="nav-link" data-scroll-target="#ex-e2-14">E2.14 — Continuous differentiability of polynomial functions</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="e02.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">E2 — Differentiability, chain rule and gradient geometry</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="ex-e2-1" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-1">E2.1 — A gradient on a restricted domain</h2>
+<p>For <span class="math inline">\(f(x,y)=x\arctan(y/x)\)</span> on its natural real domain, find <span class="math inline">\(\nabla f(1,1)\)</span>.</p>
+<details id="solution-ex-e2-1">
+<summary>
+Solution
+</summary>
+<p>The domain is the open set <span class="math inline">\(x\ne0\)</span>. Holding the other variable fixed gives <span class="math display">\[
+f_x=\arctan(y/x)-\frac{xy}{x^2+y^2},\qquad
+f_y=\frac{x^2}{x^2+y^2}.
+\]</span> Thus <span class="math inline">\(\boxed{\nabla f(1,1)=(\pi/4-1/2,\,1/2)}\)</span>. Both displayed first partials are continuous on <span class="math inline">\(x\ne0\)</span>, so <span class="math inline">\(f\)</span> is <span class="math inline">\(C^1\)</span> there. T2’s sufficient <span class="math inline">\(C^1\)</span> criterion ensures differentiability, and this gradient represents the differential at <span class="math inline">\((1,1)\)</span>.</p>
+</details>
+</section>
+<section id="ex-e2-2" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-2">E2.2 — A derivative with three inputs and two outputs</h2>
+<p>Compute the Jacobian of <span class="math inline">\(f:\mathbb R^3\to\mathbb R^2\)</span>, <span class="math display">\[
+f(x,y,z)=(x+e^z+y,\,yx^2),
+\]</span> and describe the differential applied to an increment <span class="math inline">\(h=(h_1,h_2,h_3)\)</span>.</p>
+<details id="solution-ex-e2-2">
+<summary>
+Solution
+</summary>
+<p>Both components have continuous first partial derivatives on <span class="math inline">\(\mathbb R^3\)</span>: their derivatives are polynomials, the exponential, or constants. Thus the map is <span class="math inline">\(C^1\)</span>, hence differentiable by T2’s criterion, and partial differentiation gives the matrix of the differential: <span class="math display">\[
+J_f(x,y,z)=\begin{pmatrix}1&amp;1&amp;e^z\\2xy&amp;x^2&amp;0\end{pmatrix},
+\qquad Df(x,y,z)[h]=(h_1+h_2+e^zh_3,\,2xyh_1+x^2h_2).
+\]</span> The matrix is <span class="math inline">\(2\times3\)</span>: three input changes produce two output changes.</p>
+</details>
+</section>
+<section id="ex-e2-3" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-3">E2.3 — Recovering a point of tangency</h2>
+<p>Let <span class="math inline">\(f(x,y)=x^2-2xy+2y^2\)</span> on <span class="math inline">\(\mathbb R^2\)</span>. Find the tangent plane to its graph whose slopes in the positive <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> coordinate directions are <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span>, respectively.</p>
+<details id="solution-ex-e2-3">
+<summary>
+Solution
+</summary>
+<p>The polynomial is differentiable. At the unknown input <span class="math inline">\((a,b)\)</span> the slopes require <span class="math display">\[
+2a-2b=2,\qquad -2a+4b=4.
+\]</span> The first equation gives <span class="math inline">\(a=b+1\)</span>. Substitution into the second gives <span class="math inline">\(-2(b+1)+4b=4\)</span>, hence <span class="math inline">\(b=3\)</span>, <span class="math inline">\(a=4\)</span>. Its graph height is <span class="math inline">\(f(4,3)=16-24+18=10\)</span>. Therefore the unique required plane is <span class="math display">\[
+\boxed{z=10+2(x-4)+4(y-3)=2x+4y-10}.
+\]</span> At <span class="math inline">\((4,3)\)</span>, <span class="math inline">\(f_x=8-6=2\)</span> and <span class="math inline">\(f_y=-8+12=4\)</span>. The plane contains <span class="math inline">\((4,3,10)\)</span> and has the prescribed slopes; these verify its constant term as well as its normal direction.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e02/tangent-plane.svg" class="img-fluid figure-img" style="width:95.0%" alt="Graph patch and recovered tangent plane, with the contact point and coordinate tangent slopes. The input window is finite; screen angles do not measure slopes."></p>
+<figcaption>Graph patch and recovered tangent plane, with the contact point and coordinate tangent slopes. The input window is finite; screen angles do not measure slopes.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e2-4" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-4">E2.4 — Differentiability with discontinuous partial derivatives</h2>
+<p>Define <span class="math inline">\(f:\mathbb R^2\to\mathbb R\)</span> by <span class="math display">\[
+f(x,y)=\begin{cases}(x^2+y^2)\sin(1/(x^2+y^2)),&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0).\end{cases}
+\]</span> Verify differentiability at the origin. Compute its first partial derivatives and check that they are continuous away from the origin but not at the origin.</p>
+<details id="solution-ex-e2-4">
+<summary>
+Solution
+</summary>
+<p>The coordinate difference quotients at zero are <span class="math inline">\(t\sin(1/t^2)\to0\)</span>, so both origin partials are zero. With <span class="math inline">\(r=\sqrt{x^2+y^2}\)</span>, <span class="math display">\[
+\frac{|f(x,y)-f(0,0)-0|}{r}\le r\longrightarrow0.
+\]</span> Thus <span class="math inline">\(\boxed{Df(0,0)=0}\)</span>. Away from zero, put <span class="math inline">\(s=x^2+y^2\)</span>; ordinary differentiation gives <span class="math display">\[
+f_x=2x\sin(1/s)-\frac{2x}{s}\cos(1/s),\qquad
+f_y=2y\sin(1/s)-\frac{2y}{s}\cos(1/s).
+\]</span> These are continuous on <span class="math inline">\(s&gt;0\)</span>. For <span class="math inline">\(t_n=(2\pi n)^{-1/2}\)</span>, <span class="math inline">\(f_x(t_n,0)=-2/t_n\to-\infty\)</span>, whereas <span class="math inline">\(f_x(0,0)=0\)</span>. Similarly <span class="math inline">\(f_y(0,t_n)=-2/t_n\to-\infty\)</span>. Both first partials are discontinuous at zero, despite differentiability there.</p>
+</details>
+</section>
+<section id="ex-e2-5" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-5">E2.5 — Directional derivatives and a failed chain-rule hypothesis</h2>
+<p>Set <span class="math display">\[
+f(x,y)=\begin{cases}xy^2/(x^2+y^2),&amp;(x,y)\ne(0,0),\\0,&amp;(x,y)=(0,0).\end{cases}
+\]</span> (a) Compute <span class="math inline">\(f_x(0,0)\)</span> and <span class="math inline">\(f_y(0,0)\)</span>. (b) For real constants <span class="math inline">\(a,b\)</span> and <span class="math inline">\(g(t)=(at,bt)\)</span>, compute <span class="math inline">\((f\circ g)'(0)\)</span> and compare it with <span class="math inline">\(\nabla f(0,0)\cdot g'(0)\)</span>. Explain what this says about directional derivatives and differentiability at zero.</p>
+<details id="solution-ex-e2-5">
+<summary>
+Solution
+</summary>
+<p>Both axis restrictions vanish, so <span class="math inline">\(f_x(0,0)=f_y(0,0)=0\)</span>. If <span class="math inline">\((a,b)\ne(0,0)\)</span>, direct substitution gives <span class="math display">\[
+f(g(t))=t\frac{ab^2}{a^2+b^2}\quad\text{for all }t,
+\qquad (f\circ g)'(0)=\frac{ab^2}{a^2+b^2}.
+\]</span> For <span class="math inline">\(a=b=0\)</span> the composition is constantly zero and its derivative is zero. Here <span class="math inline">\(\nabla f(0,0)\)</span> denotes only the vector of existing partial derivatives <span class="math inline">\((f_x(0,0),f_y(0,0))=(0,0)\)</span>. It does not represent a differential <span class="math inline">\(Df(0,0)\)</span>: as shown below, that linear differential does not exist. In every case the dot product of this partial-derivative vector with <span class="math inline">\(g\prime(0)\)</span> is zero. It disagrees with the directly computed derivative when <span class="math inline">\(ab\ne0\)</span>, for example giving <span class="math inline">\(1/2\)</span> versus <span class="math inline">\(0\)</span> when <span class="math inline">\(a=b=1\)</span>.</p>
+<p>For each unit vector <span class="math inline">\(u=(a,b)\)</span> the two-sided directional derivative exists and equals <span class="math inline">\(ab^2\)</span>. These rates are not the values of one linear map: the axis rates are zero but the rate on <span class="math inline">\((1,1)\)</span> as a velocity is <span class="math inline">\(1/2\)</span>. Hence <span class="math inline">\(\boxed{f\text{ is not differentiable at }0}\)</span>. Equivalently, the only possible differential is zero, while <span class="math inline">\(|f(t,t)|/\|(t,t)\|=1/(2\sqrt2)\)</span>. The path chain rule requires differentiability of <span class="math inline">\(f\)</span> at the image point; that hypothesis fails, so there is no contradiction.</p>
+</details>
+</section>
+<section id="ex-e2-6" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-6">E2.6 — A rectangular chain-rule calculation</h2>
+<p>Let <span class="math display">\[
+f(x,y)=(e^{x+2y},\sin(2x+y)),\qquad
+g(u,v,w)=(u+2v^2+3v^3,\,2v-u^2).
+\]</span> (a) Compute <span class="math inline">\(J_f\)</span> and <span class="math inline">\(J_g\)</span>. (b) Write <span class="math inline">\(h=f\circ g\)</span>. (c) Compute <span class="math inline">\(J_h(1,-1,1)\)</span>.</p>
+<details id="solution-ex-e2-6">
+<summary>
+Solution
+</summary>
+<p>The polynomial components of <span class="math inline">\(g\)</span> have continuous first partials. The components of <span class="math inline">\(f\)</span> combine exponential and sine functions with linear expressions, so their first partials also exist and are continuous everywhere. Both maps are <span class="math inline">\(C^1\)</span>, hence differentiable by T2’s criterion. Their Jacobians are <span class="math display">\[
+J_f(x,y)=\begin{pmatrix}e^{x+2y}&amp;2e^{x+2y}\\2\cos(2x+y)&amp;\cos(2x+y)\end{pmatrix},\qquad
+J_g(u,v,w)=\begin{pmatrix}1&amp;4v+9v^2&amp;0\\-2u&amp;2&amp;0\end{pmatrix}.
+\]</span> Writing <span class="math inline">\(A=u+2v^2+3v^3\)</span> and <span class="math inline">\(B=2v-u^2\)</span>, <span class="math display">\[
+h(u,v,w)=(e^{A+2B},\sin(2A+B)).
+\]</span> At <span class="math inline">\(p=(1,-1,1)\)</span>, <span class="math inline">\(g(p)=(0,-3)\)</span>. The chain rule gives the <span class="math inline">\(2\times3\)</span> matrix <span class="math display">\[
+\begin{aligned}
+J_h(p)&amp;=J_f(0,-3)J_g(p)\\
+&amp;=\begin{pmatrix}e^{-6}&amp;2e^{-6}\\2\cos3&amp;\cos3\end{pmatrix}
+\begin{pmatrix}1&amp;5&amp;0\\-2&amp;2&amp;0\end{pmatrix}
+=\boxed{\begin{pmatrix}-3e^{-6}&amp;9e^{-6}&amp;0\\0&amp;12\cos3&amp;0\end{pmatrix}}.
+\end{aligned}
+\]</span> Independently, the exponents/arguments are <span class="math inline">\(A+2B=u+2v^2+3v^3+4v-2u^2\)</span> and <span class="math inline">\(2A+B=2u+4v^2+6v^3+2v-u^2\)</span>. Their gradients at <span class="math inline">\(p\)</span> are <span class="math inline">\((-3,9,0)\)</span> and <span class="math inline">\((0,12,0)\)</span>, confirming the product. The unused <span class="math inline">\(w\)</span> gives the zero column.</p>
+</details>
+</section>
+<section id="ex-e2-7" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-7">E2.7 — A specified rate and the largest rate</h2>
+<p>For the potential <span class="math inline">\(V(x,y,z)=5x^2-3xy+xyz\)</span>, (a) find its rate of change at <span class="math inline">\(P=(3,4,5)\)</span> in the direction <span class="math inline">\((1,1,-1)\)</span>; (b) find the unit direction of greatest increase there; (c) give that maximum rate.</p>
+<details id="solution-ex-e2-7">
+<summary>
+Solution
+</summary>
+<p>The polynomial has continuous first partial derivatives, so it is <span class="math inline">\(C^1\)</span> and differentiable by T2’s criterion. Its gradient is <span class="math display">\[
+\nabla V=(10x-3y+yz,\,-3x+xz,\,xy),\qquad \nabla V(P)=(38,6,12).
+\]</span> (a) The input direction must be normalized. Thus <span class="math display">\[
+\partial_{(1,1,-1)/\sqrt3}V(P)=\frac{38+6-12}{\sqrt3}=\boxed{32/\sqrt3}.
+\]</span> (b)–(c) For unit <span class="math inline">\(u\)</span>, the inner-product bound gives <span class="math inline">\(\nabla V(P)\cdot u\le\|\nabla V(P)\|\)</span>. Equality holds exactly in the positive gradient direction. Since <span class="math inline">\(38^2+6^2+12^2=1624\)</span>, <span class="math display">\[
+\boxed{u_{\max}=\frac{(38,6,12)}{\sqrt{1624}}},\qquad
+\boxed{\text{maximum rate}=\sqrt{1624}=2\sqrt{406}}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e02/unit-directions.svg" class="img-fluid figure-img" style="width:95.0%" alt="Specified and steepest unit directions based at P, shown in increment coordinates. Solid and dashed arrows both have length one; neither represents the magnitude of the gradient."></p>
+<figcaption>Specified and steepest unit directions based at P, shown in increment coordinates. Solid and dashed arrows both have length one; neither represents the magnitude of the gradient.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e2-8" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-8">E2.8 — Parallel tangent planes to a level surface</h2>
+<p>Find all points on <span class="math inline">\(x^2+4y^2-z^2=4\)</span> at which the tangent plane is parallel to <span class="math inline">\(2x+2y+z=5\)</span>.</p>
+<details id="solution-ex-e2-8">
+<summary>
+Solution
+</summary>
+<p>For <span class="math inline">\(F=x^2+4y^2-z^2\)</span>, the gradient <span class="math inline">\((2x,8y,-2z)\)</span> vanishes only at zero, which is not on the surface. Every surface point is regular. Parallelism requires <span class="math display">\[
+(2x,8y,-2z)=\lambda(2,2,1),\quad\lambda\ne0,
+\]</span> so <span class="math inline">\(x=\lambda\)</span>, <span class="math inline">\(y=\lambda/4\)</span>, <span class="math inline">\(z=-\lambda/2\)</span>. Surface membership gives <span class="math inline">\(\lambda^2=4\)</span>, hence exactly <span class="math display">\[
+\boxed{(2,1/2,-1),\quad(-2,-1/2,1)}.
+\]</span> Their tangent planes are respectively <span class="math inline">\(2x+2y+z=4\)</span> and <span class="math inline">\(2x+2y+z=-4\)</span>. Substitution checks both points and constants; parallelism does not require constant <span class="math inline">\(5\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/e02/parallel-planes.svg" class="img-fluid figure-img" style="width:95.0%" alt="Finite level-surface and tangent-plane patches at both contact points, with parallel normal arrows. Plane constants are 4 and minus 4; the distinct reference plane has constant 5."></p>
+<figcaption>Finite level-surface and tangent-plane patches at both contact points, with parallel normal arrows. Plane constants are 4 and minus 4; the distinct reference plane has constant 5.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="ex-e2-9" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-9">E2.9 — Oscillation at the first-order scale</h2>
+<p>Let <span class="math display">\[
+f(x,y)=\begin{cases}(x+y)\sin(1/x)\sin(1/y),&amp;xy\ne0,\\0,&amp;xy=0.\end{cases}
+\]</span> Study continuity, the two coordinate partial derivatives, and differentiability at <span class="math inline">\((0,0)\)</span>.</p>
+<details id="solution-ex-e2-9">
+<summary>
+Solution
+</summary>
+<p>At all inputs, <span class="math inline">\(|f(x,y)|\le|x|+|y|\le\sqrt2\sqrt{x^2+y^2}\)</span>, proving continuity at zero. Both axis restrictions are zero, so both origin partials are zero and the only possible differential is zero.</p>
+<p>Let <span class="math inline">\(t_n=(\pi/2+2\pi n)^{-1}&gt;0\)</span>. Then <span class="math inline">\(\sin(1/t_n)=1\)</span> and <span class="math display">\[
+\frac{|f(t_n,t_n)|}{\|(t_n,t_n)\|}
+=\frac{2t_n}{\sqrt2t_n}=\sqrt2.
+\]</span> The required normalized remainder does not tend to zero. Thus <span class="math display">\[
+\boxed{f\text{ is continuous with both partials }0\text{ at }0,\text{ but is not differentiable there}}
+\]</span> .</p>
+</details>
+</section>
+<section id="ex-e2-10" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-10">E2.10 — Differentiability from an exact remainder</h2>
+<p>For <span class="math inline">\(f(x,y,z)=2x^2y-1/z\)</span>, verify the differentiability definition at an arbitrary <span class="math inline">\(a=(a_1,a_2,a_3)\)</span> with <span class="math inline">\(a_3\ne0\)</span>, and thereby obtain its gradient there.</p>
+<details id="solution-ex-e2-10">
+<summary>
+Solution
+</summary>
+<p>Take the candidate linear map <span class="math display">\[
+L[h]=4a_1a_2h_1+2a_1^2h_2+\frac{h_3}{a_3^2}.
+\]</span> Expansion of the polynomial and an exact reciprocal identity give <span class="math display">\[
+\begin{aligned}
+R(h)&amp;=f(a+h)-f(a)-L[h]\\
+&amp;=2a_2h_1^2+4a_1h_1h_2+2h_1^2h_2
+-\frac{h_3^2}{a_3^2(a_3+h_3)}.
+\end{aligned}
+\]</span> Indeed, <span class="math display">\[
+-1/(a_3+h_3)+1/a_3-h_3/a_3^2=-h_3^2/[a_3^2(a_3+h_3)]
+\]</span> . Put <span class="math inline">\(r=\|h\|\)</span> and restrict <span class="math inline">\(r&lt;\min\{1,|a_3|/2\}\)</span>, so <span class="math inline">\(|a_3+h_3|&gt;|a_3|/2\)</span> and the increment stays in the domain. Termwise bounds give <span class="math display">\[
+|R(h)|\le\left(2|a_2|+4|a_1|+2+\frac2{|a_3|^3}\right)r^2.
+\]</span> Dividing by <span class="math inline">\(r&gt;0\)</span> proves <span class="math inline">\(R(h)/r\to0\)</span> uniformly in direction. Thus <span class="math inline">\(Df(a)=L\)</span> and <span class="math display">\[
+\boxed{\nabla f(a)=(4a_1a_2,\,2a_1^2,\,1/a_3^2)}.
+\]</span></p>
+</details>
+</section>
+<section id="ex-e2-11" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-11">E2.11 — A differentiability threshold</h2>
+<p>For <span class="math inline">\(f_\alpha(x,y)=|xy|^\alpha\)</span> on <span class="math inline">\(\mathbb R^2\)</span>: (a) verify differentiability at zero for <span class="math inline">\(\alpha&gt;1/2\)</span>; (b) for <span class="math inline">\(\alpha=1/2\)</span>, compute the origin partials and decide differentiability; (c) for <span class="math inline">\(1/2&lt;\alpha&lt;1\)</span>, determine whether the sufficient <span class="math inline">\(C^1\)</span>-neighborhood criterion can be used at zero.</p>
+<details id="solution-ex-e2-11">
+<summary>
+Solution
+</summary>
+<p>For every exponent here, both axis restrictions vanish, giving origin partials zero. With <span class="math inline">\(r=\sqrt{x^2+y^2}\)</span> and <span class="math inline">\(|xy|\le r^2/2\)</span>, <span class="math display">\[
+\frac{|f_\alpha(x,y)|}{r}\le2^{-\alpha}r^{2\alpha-1}.
+\]</span> (a) For <span class="math inline">\(\alpha&gt;1/2\)</span> the right side tends to zero, so <span class="math inline">\(\boxed{Df_\alpha(0)=0}\)</span>.</p>
+<ol start="2" type="a">
+<li><p>At <span class="math inline">\(\alpha=1/2\)</span>, along <span class="math inline">\((t,t)\)</span> the normalized remainder is <span class="math inline">\(|t|/(\sqrt2|t|)=1/\sqrt2\)</span>; the only possible differential is still zero. Thus it is <strong>not differentiable</strong>, although both partials exist and equal zero.</p></li>
+<li><p>Fix a nearby axis point <span class="math inline">\((0,b)\)</span> with <span class="math inline">\(b\ne0\)</span>. Its <span class="math inline">\(x\)</span> difference quotient is <span class="math inline">\(|b|^\alpha|t|^\alpha/t\)</span>. For <span class="math inline">\(0&lt;\alpha&lt;1\)</span> the right and left magnitudes diverge, with opposite signs, so <span class="math inline">\(\partial_x f_\alpha(0,b)\)</span> does not exist. Every open neighborhood of zero contains such points. Consequently the map is not <span class="math inline">\(C^1\)</span> on any neighborhood of zero and the sufficient criterion cannot be used, despite its differentiability at zero in the stated range.</p></li>
+</ol>
+</details>
+</section>
+<section id="ex-e2-12" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-12">E2.12 — Rapid decay at a patched point</h2>
+<p>Let <span class="math inline">\(f(x,y)=e^{-1/(x^2+y^2)}\)</span> for <span class="math inline">\((x,y)\ne0\)</span> and <span class="math inline">\(f(0,0)=0\)</span>. Verify differentiability everywhere and determine whether its first partials are continuous at zero.</p>
+<details id="solution-ex-e2-12">
+<summary>
+Solution
+</summary>
+<p>Off zero, the reciprocal of <span class="math inline">\(x^2+y^2\)</span> and the exponential are differentiable. The chain rule gives first partials that are continuous there, as displayed below; hence the function is <span class="math inline">\(C^1\)</span> away from zero. At zero put <span class="math inline">\(r=\sqrt{x^2+y^2}\)</span> and take <span class="math inline">\(L=0\)</span>. Then <span class="math display">\[
+\frac{|f(x,y)|}{r}=r^{-1}e^{-1/r^2}\longrightarrow0.
+\]</span> To justify this and the following limits, set <span class="math inline">\(u=r^{-2}\to\infty\)</span>. For any fixed <span class="math inline">\(m&gt;0\)</span>, choose an integer <span class="math inline">\(N&gt;m\)</span>; <span class="math inline">\(e^u\ge u^N/N!\)</span> gives <span class="math inline">\(u^me^{-u}\le N!u^{m-N}\to0\)</span>. Thus <span class="math inline">\(Df(0)=0\)</span>, including both zero partials.</p>
+<p>Away from zero, <span class="math display">\[
+f_x=\frac{2x}{r^4}e^{-1/r^2},\qquad
+f_y=\frac{2y}{r^4}e^{-1/r^2}.
+\]</span> Each magnitude is at most <span class="math inline">\(2r^{-3}e^{-1/r^2}\to0\)</span> by the same estimate (<span class="math inline">\(m=3/2\)</span>). Both partials therefore tend to their origin values, so they are continuous there. The function is differentiable everywhere and <span class="math inline">\(C^1\)</span> on <span class="math inline">\(\mathbb R^2\)</span>.</p>
+</details>
+</section>
+<section id="ex-e2-13" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-13">E2.13 — Jacobian and gradient practice</h2>
+<p>Compute (a) the Jacobian of <span class="math inline">\(F(x,y)=(x+y,x-y,xy)\)</span> and (b) the gradient of <span class="math inline">\(q(x,y)=x^3e^{-y}\)</span>. State the matrix dimensions and justify why these computations represent differentials.</p>
+<details id="solution-ex-e2-13">
+<summary>
+Solution
+</summary>
+<p>Differentiating componentwise and holding the other coordinate fixed gives <span class="math display">\[
+\boxed{J_F(x,y)=\begin{pmatrix}1&amp;1\\1&amp;-1\\y&amp;x\end{pmatrix}},\qquad
+\boxed{\nabla q(x,y)=(3x^2e^{-y},-x^3e^{-y})}.
+\]</span> The first is <span class="math inline">\(3\times2\)</span> and <span class="math inline">\(J_q\)</span> is <span class="math inline">\(1\times2\)</span>. All first component partials are continuous everywhere, so both maps are <span class="math inline">\(C^1\)</span>, hence differentiable. Their actions are <span class="math display">\[
+DF(x,y)[h]=(h_1+h_2,h_1-h_2,yh_1+xh_2)
+\]</span> and <span class="math inline">\(Dq(x,y)[h]=3x^2e^{-y}h_1-x^3e^{-y}h_2\)</span>.</p>
+</details>
+</section>
+<section id="ex-e2-14" class="level2">
+<h2 class="anchored" data-anchor-id="ex-e2-14">E2.14 — Continuous differentiability of polynomial functions</h2>
+<p>Explain concisely why every polynomial <span class="math inline">\(p:\mathbb R^n\to\mathbb R\)</span> is of class <span class="math inline">\(C^1\)</span>, by examining its first partial derivatives and their continuity.</p>
+<details id="solution-ex-e2-14">
+<summary>
+Solution
+</summary>
+<p>For a monomial <span class="math inline">\(c x_1^{m_1}\cdots x_n^{m_n}\)</span>, with nonnegative integer exponents, its first partial derivative in <span class="math inline">\(x_j\)</span> is zero if <span class="math inline">\(m_j=0\)</span>, and otherwise is <span class="math display">\[
+c\,m_j x_1^{m_1}\cdots x_j^{m_j-1}\cdots x_n^{m_n}.
+\]</span> Thus each first partial derivative of a monomial is a monomial multiplied by a constant, or zero. A polynomial is a finite sum of monomials, so all its first partial derivatives exist on <span class="math inline">\(\mathbb R^n\)</span> and are polynomials. Polynomial functions are continuous there, since they are finite sums and products of continuous coordinate functions and constants. Hence all first partial derivatives are continuous throughout <span class="math inline">\(\mathbb R^n\)</span>, giving <span class="math inline">\(\boxed{p\in C^1(\mathbb R^n)}\)</span>. In particular, T2’s sufficient <span class="math inline">\(C^1\)</span> criterion ensures differentiability at every point.</p>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
